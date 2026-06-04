@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Register — MultiMart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Poppins',sans-serif;background:linear-gradient(120deg,#f8fff4,#f0fff9);display:flex;align-items:center;justify-content:center;height:100vh;margin:0;}
+    .card{background:#fff;padding:28px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,0.08);width:420px;}
+    input{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin:8px 0;}
+    .btn{background:#28a745;color:#fff;border:none;padding:10px;border-radius:8px;width:100%;cursor:pointer;font-weight:600;}
+    .link{display:block;text-align:center;margin-top:12px;color:#007bff;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <form onsubmit="event.preventDefault(); register()">
+      <input id="name" type="text" placeholder="Full name" required>
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="btn" type="submit">Register</button>
+    </form>
+    <a class="link" href="login.html">Already have an account? Login</a>
+  </div>
+
+  <script>
+    function register(){
+      const user = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value
+      };
+      localStorage.setItem('user', JSON.stringify(user));
+      alert('Account created — redirecting to home');
+      window.location.href = 'index3.html';
+    }
+  </script>
+</body>
+</html>

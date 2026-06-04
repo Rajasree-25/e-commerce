@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MultiMart 🌍 — Home</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style3.css">
+
+  <!-- Lottie (optional) -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <h1>MultiMart<span class="dot">🌍</span></h1>
+      </div>
+      <nav class="nav-links">
+        <a href="#catalog" class="nav-link">Products</a>
+        <a href="#subscription" class="nav-link">Plans</a>
+        <a href="#business" class="nav-link">Directory</a>
+        <a href="login.html" class="nav-cta">Login</a>
+      </nav>
+      <div class="nav-cart" title="Cart">
+        <button id="openCartBtn" onclick="document.getElementById('cart-summary').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-shopping-cart"></i> <span id="nav-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2>Shop smarter. Live better.</h2>
+        <p>Discover curated products, fast delivery and exclusive deals — all in one place.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#catalog">Explore Products</a>
+          <a class="btn-secondary" href="#subscription">Get Prime</a>
+        </div>
+      </div>
+      <div class="hero-lottie">
+        <lottie-player src="https://assets8.lottiefiles.com/packages/lf20_2LdLki.json" background="transparent" speed="1" style="width:320px" loop autoplay></lottie-player>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog" class="section">
+    <h2>Featured Products</h2>
+
+    <div class="filters">
+      <input type="text" id="search" placeholder="Search products..." oninput="filterProducts()" />
+      <select id="category-filter" onchange="filterProducts()">
+        <option value="">All Categories</option>
+        <option value="Smartphones & Accessories">Smartphones & Accessories</option>
+        <option value="Laptops & Computers">Laptops & Computers</option>
+        <option value="Headphones & Earbuds">Headphones & Earbuds</option>
+        <option value="Home Appliances">Home Appliances</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Books">Books</option>
+      </select>
+      <button class="btn-ghost" onclick="sortProducts()">Sort by Price ↑</button>
+    </div>
+
+    <div id="product-list" class="product-list"></div>
+  </section>
+
+  <!-- CART SUMMARY -->
+  <section class="section">
+    <h2>Your Cart</h2>
+    <div id="cart-summary" class="cart-panel">
+      <p>Items in Cart: <strong id="cart-count">0</strong></p>
+      <p>Total Price: <strong>₹<span id="total-price">0</span></strong></p>
+      <div class="cart-actions">
+        <button onclick="checkout()" class="btn-primary">Checkout</button>
+        <button onclick="clearCart()" class="btn-ghost">Clear Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIPTION -->
+  <section id="subscription" class="section">
+    <h2>Subscription Plans</h2>
+    <div class="subscription-plans">
+      <div class="plan">
+        <h3>Basic</h3>
+        <p class="plan-price">₹199 / month</p>
+        <ul class="plan-features">
+          <li>Free shipping on select items</li>
+          <li>Early access to deals</li>
+        </ul>
+        <button onclick="subscribe('Basic Plan')" class="btn-primary">Choose Basic</button>
+      </div>
+
+      <div class="plan plan-popular">
+        <h3>Premium</h3>
+        <p class="plan-price">₹499 / month</p>
+        <ul class="plan-features">
+          <li>Priority delivery</li>
+          <li>Exclusive discounts</li>
+          <li>Premium support</li>
+        </ul>
+        <button onclick="subscribe('Premium Plan')" class="btn-primary">Choose Premium</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS DIRECTORY -->
+  <section id="business" class="section">
+    <h2>Business Directory</h2>
+    <div class="business-directory">
+      <div class="business">
+        <h3><i class="fas fa-store"></i> Tech Store</h3>
+        <p>Electronics • 📞 123-456-7890</p>
+        <p>⭐ 4.5 • 123 Tech Street</p>
+      </div>
+      <div class="business">
+        <h3><i class="fas fa-book"></i> Book Haven</h3>
+        <p>Books • 📞 987-654-3210</p>
+        <p>⭐ 4.2 • 456 Book Avenue</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© <span id="year"></span> MultiMart 🌍 — Frontend Demo</p>
+  </footer>
+
+  <!-- Toast placeholder style (script will create toasts) -->
+  <script src="script3.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Product Details — MultiMart</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    /* Minimal inline styles (keeps this page standalone) */
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(90deg,#e9edf7,#f8f9fb); margin:0; padding:40px; display:flex; justify-content:center; }
+    .product-container { background:#fff; width:100%; max-width:1000px; border-radius:12px; padding:28px; box-shadow:0 12px 30px rgba(0,0,0,0.08); }
+    .product-header { display:flex; gap:30px; flex-wrap:wrap; }
+    .main-image { width:420px; height:420px; background:#f7f7f8; display:flex; align-items:center; justify-content:center; border-radius:8px; overflow:hidden; }
+    .main-image img { width:100%; height:100%; object-fit:contain; }
+    .product-details { flex:1; }
+    .product-title { font-size:28px; margin:0 0 8px; }
+    .product-price { color:#b12704; font-size:24px; font-weight:700; margin:8px 0; }
+    .product-actions { margin:16px 0; display:flex; gap:10px; flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:8px; cursor:pointer; border:none; font-weight:600; }
+    .btn-primary { background:linear-gradient(90deg,#007bff,#6f42c1); color:#fff; }
+    .btn-ghost { background:#f3f4f6; color:#333; }
+    .specs-table td { padding:8px 12px; border-bottom:1px solid #eee; }
+    .reviews-list { margin-top:18px; }
+    .review-item { padding:12px 0; border-bottom:1px solid #f1f1f1; }
+    .back-button { margin-top:18px; display:inline-block; }
+    @media(max-width:900px){ .main-image{ width:100%; height:300px } .product-header{ flex-direction:column } }
+  </style>
+</head>
+<body>
+  <div class="product-container" id="product-container">
+    <div class="product-header">
+      <div class="main-image"><img id="product-image" alt="Product Image"></div>
+      <div class="product-details">
+        <h1 id="product-name" class="product-title">Product</h1>
+        <div id="product-rating"></div>
+        <div id="product-price" class="product-price">₹0</div>
+        <p id="product-description"></p>
+
+        <div class="product-actions">
+          <label>Qty:
+            <select id="product-quantity">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" onclick="addToCartFromProduct()">Add to Cart</button>
+          <button class="btn btn-ghost" onclick="toggleWishlist()">❤ Wishlist</button>
+        </div>
+
+        <div class="product-specs">
+          <h3>Key Specifications</h3>
+          <table id="specs-table" class="specs-table"></table>
+        </div>
+      </div>
+    </div>
+
+    <div id="reviews" class="reviews-list"></div>
+
+    <a href="index3.html" class="btn btn-ghost back-button">← Back to Catalog</a>
+  </div>
+
+  <script>
+    // read product id from query string and load from localStorage 'allProducts'
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+    const products = JSON.parse(localStorage.getItem('allProducts') || '[]');
+    const product = products.find(p=>p.id===id);
+
+    function renderStars(rating) {
+      let out = '';
+      for(let i=1;i<=5;i++){
+        out += (i<=Math.floor(rating)) ? '<i class="fas fa-star" style="color:#f6b73c"></i>' : '<i class="far fa-star" style="color:#ddd"></i>';
+      }
+      return out;
+    }
+
+    if(!product){
+      document.getElementById('product-container').innerHTML = '<h2 style="text-align:center">Product not found.</h2>';
+    } else {
+      document.getElementById('product-image').src = product.image;
+      document.getElementById('product-name').textContent = product.name;
+      document.getElementById('product-price').textContent = '₹' + product.price.toLocaleString('en-IN');
+      document.getElementById('product-description').textContent = product.description || '';
+      document.getElementById('product-rating').innerHTML = renderStars(product.rating) + ' <small>(' + (product.reviews?.length||0) + ' reviews)</small>';
+
+      // specs
+      const specsTable = document.getElementById('specs-table');
+      specsTable.innerHTML = '';
+      Object.keys(product.specs || {}).forEach(key => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td style="font-weight:600; width:170px">${key}</td><td>${product.specs[key]}</td>`;
+        specsTable.appendChild(tr);
+      });
+
+      // reviews
+      const reviewsDiv = document.getElementById('reviews');
+      reviewsDiv.innerHTML = '<h3>Customer Reviews</h3>';
+      const reviews = product.reviews || [];
+      if(reviews.length===0) reviewsDiv.innerHTML += '<p>No reviews yet.</p>';
+      else {
+        reviews.forEach(r=>{
+          const div = document.createElement('div');
+          div.className = 'review-item';
+          div.innerHTML = `<div style="font-weight:700">${r.user} <small style="color:#777">• ${r.date}</small></div><div style="color:#f6b73c">${renderStars(r.rating)}</div><p>${r.comment}</p>`;
+          reviewsDiv.appendChild(div);
+        });
+      }
+    }
+
+    // cart functions: store cart in localStorage
+    function addToCartFromProduct(){
+      let cart = JSON.parse(localStorage.getItem('cart')||'[]');
+      const qty = parseInt(document.getElementById('product-quantity').value);
+      const existing = cart.find(i=>i.id===product.id);
+      if(existing) existing.quantity += qty;
+      else cart.push({...product, quantity: qty});
+      localStorage.setItem('cart', JSON.stringify(cart));
+      // notify & update nav count
+      if(window.opener === null) { /* no-op */ }
+      alert('Added to cart');
+      // update nav count if opener exists or simply update localStorage (main page reads it)
+      window.location.href = 'index3.html';
+    }
+
+    function toggleWishlist(){
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')||'[]');
+      const idx = wishlist.findIndex(i=>i.id===product.id);
+      if(idx===-1){ wishlist.push(product); localStorage.setItem('wishlist', JSON.stringify(wishlist)); alert('Added to wishlist'); }
+      else { wishlist.splice(idx,1); localStorage.setItem('wishlist', JSON.stringify(wishlist)); alert('Removed from wishlist'); }
+    }
+  </script>
+</body>
+</html>
